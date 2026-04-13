@@ -26,3 +26,24 @@ jobs:
 
       - name: Rodar Testes
         run: pytest test_main.py
+
+      - name: Subir API e testar requisição (Integração)
+        run: |
+          # instala o servidor caso necessário
+          pip install fastapi uvicorn
+
+          # sobe a API em background
+          uvicorn main:app --host 0.0.0.0 --port 8000 &
+
+          # espera a API iniciar
+          sleep 3
+
+          # testa endpoints
+          curl -f http://localhost:8000/
+          curl -f http://localhost:8000/somar/10/20
+
+
+
+
+
+        
